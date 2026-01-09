@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="numeric" demote-non-dropping-particle="never" default-locale="pt-BR">
+  <info>
+    <title>Modelo Numérico – ABNT (Ordem de Citação)</title>
+    <id>http://www.zotero.org/styles/modelo-numerico-abnt-ordem-citacao</id>
+    <link rel="self" href="http://www.zotero.org/styles/modelo-numerico-abnt-ordem-citacao"/>
+    <author>
+      <name>Diego Franca de Oliveira</name>
+    </author>
+    <category citation-format="numeric"/>
+    <category field="generic-base"/>
+    <updated>2026-01-09T00:12:23+00:00</updated>
+  </info>
+  <citation collapse="citation-number">
+    <layout prefix="(" suffix=")" delimiter=",">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+  <macro name="author">
+    <names variable="author" delimiter="; ">
+      <name name-as-sort-order="all" sort-separator=", " delimiter-precedes-last="always" initialize-with=". ">
+        <name-part name="family" text-case="uppercase"/>
+        <name-part name="given" text-case="capitalize-first"/>
+      </name>
+      <et-al/>
+    </names>
+  </macro>
+  <macro name="editor">
+    <names variable="editor" delimiter="; ">
+      <name name-as-sort-order="all" sort-separator=", " initialize-with=". ">
+        <name-part name="family" text-case="uppercase"/>
+        <name-part name="given" text-case="capitalize-first"/>
+      </name>
+    </names>
+  </macro>
+  <bibliography>
+    <layout>
+      <text variable="citation-number" suffix=". "/>
+      <choose>
+        <if type="article-journal">
+          <text macro="author"/>
+          <text value=". "/>
+          <text variable="title"/>
+          <text value=". "/>
+          <text variable="container-title" font-style="italic"/>
+          <text value=", v. "/>
+          <text variable="volume"/>
+          <text value=", n. "/>
+          <text variable="issue"/>
+          <text value=", p. "/>
+          <text variable="page"/>
+          <text value=", "/>
+          <date variable="issued">
+            <date-part name="year"/>
+          </date>
+          <text value="."/>
+        </if>
+        <else-if type="book">
+          <text macro="author"/>
+          <text value=". "/>
+          <text variable="title" font-style="italic"/>
+          <text value=". "/>
+          <text variable="publisher-place"/>
+          <text value=": "/>
+          <text variable="publisher"/>
+          <text value=", "/>
+          <date variable="issued">
+            <date-part name="year"/>
+          </date>
+          <text value="."/>
+        </else-if>
+        <else-if type="chapter">
+          <text macro="author"/>
+          <text value=". "/>
+          <text variable="title"/>
+          <text value=". In: "/>
+          <text macro="editor"/>
+          <text value=" (Org.). "/>
+          <text variable="container-title" font-style="italic"/>
+          <text value=". "/>
+          <text variable="publisher-place"/>
+          <text value=": "/>
+          <text variable="publisher"/>
+          <text value=", p. "/>
+          <text variable="page"/>
+          <text value=", "/>
+          <date variable="issued">
+            <date-part name="year"/>
+          </date>
+          <text value="."/>
+        </else-if>
+        <else-if type="thesis">
+          <text macro="author"/>
+          <text value=". "/>
+          <text variable="title" font-style="italic"/>
+          <text value=". "/>
+          <date variable="issued">
+            <date-part name="year"/>
+          </date>
+          <text value=". "/>
+          <text variable="genre"/>
+          <text value=". "/>
+          <text variable="publisher"/>
+          <text value=", "/>
+          <text variable="publisher-place"/>
+          <text value="."/>
+        </else-if>
+      </choose>
+    </layout>
+  </bibliography>
+</style>
